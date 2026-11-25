@@ -1,8 +1,8 @@
 # capstone_canada
 # Student Feedback / Evaluation Form
 
-**Name:** Keith Charven S. Canada
-**Workstation Number:** [Insert your workstation number here]
+**Name:** Keith Charven S. Canada || 
+**Workstation Number:** 09
 
 ## Project Description
 The **Student Feedback / Evaluation Form** is a mobile application built with Flutter designed to streamline the collection of anonymous academic feedback. It provides students with a secure, authentication-free platform to evaluate educators and events, fostering transparent communication within the campus. 
