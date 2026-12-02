@@ -24,6 +24,14 @@ class _EvaluationFormScreenState extends State<EvaluationFormScreen> {
   int _rating = 5;
   bool _isSubmitting = false;
 
+  static const List<String> _ratingLabels = [
+    'Poor',
+    'Fair',
+    'Good',
+    'Very Good',
+    'Excellent',
+  ];
+
   bool get _isEditing => widget.existingEvaluation != null;
 
   @override
@@ -75,7 +83,9 @@ class _EvaluationFormScreenState extends State<EvaluationFormScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: $e')),
+        const SnackBar(
+          content: Text('Failed to save evaluation. Check your connection.'),
+        ),
       );
     } finally {
       if (mounted) {
@@ -93,7 +103,7 @@ class _EvaluationFormScreenState extends State<EvaluationFormScreen> {
         ),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Form(
           key: _formKey,
@@ -112,19 +122,33 @@ class _EvaluationFormScreenState extends State<EvaluationFormScreen> {
                 style: const TextStyle(fontSize: 16, color: Colors.grey),
               ),
               const SizedBox(height: 24),
-              const Text(
-                'Star Rating:',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Star Rating:',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                  Text(
+                    '$_rating/5 —${_ratingLabels[_rating - 1]}',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.amber.shade800,
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 8),
               Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(5, (index) {
                   final starValue = index + 1;
                   return IconButton(
                     icon: Icon(
                       starValue <= _rating ? Icons.star : Icons.star_border,
-                      color: Colors.amber,
-                      size: 36,
+                      color: Colors.amber.shade700,
+                      size: 40,
                     ),
                     onPressed: () => setState(() => _rating = starValue),
                   );
@@ -138,31 +162,39 @@ class _EvaluationFormScreenState extends State<EvaluationFormScreen> {
               const SizedBox(height: 8),
               TextFormField(
                 controller: _commentController,
-                maxLines: 4,
+                maxLines: 5,
+                maxLength: 300,
+                textCapitalization: TextCapitalization.sentences,
                 decoration: const InputDecoration(
                   border: OutlineInputBorder(),
-                  hintText: 'Share your honest feedback...',
+                  hintText: 'Share your honest, constructive feedback...',
                 ),
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
                     return 'Please enter a comment before submitting.';
                   }
+                  if (value.trim().length < 5) {
+                    return 'Comment must be at least 5 characters.';
+                  }
                   return null;
                 },
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 20),
               SizedBox(
                 width: double.infinity,
-                child: ElevatedButton(
+                child: FilledButton(
                   onPressed: _isSubmitting ? null : _submit,
-                  style: ElevatedButton.styleFrom(
+                  style: FilledButton.styleFrom(
                     padding: const EdgeInsets.all(16),
                   ),
                   child: _isSubmitting
                       ? const SizedBox(
                           height: 20,
                           width: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
                         )
                       : Text(
                           _isEditing
