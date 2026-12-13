@@ -225,7 +225,6 @@ Endpoint: `evaluations.json`
 | :---: | :---: |
 | ![Evaluation Form Screen](capstone_canada/screenshots/evaluation_form.png) | ![Delete Dialog](capstone_canada/screenshots/delete_dialog.png) |
 
-*(Save your 4 screenshots inside `capstone_canada/screenshots/` with those exact filenames so they render automatically on GitHub.)*
 
 ## Known Limitations
 * **Anonymous Access Without Ownership Tracking:** By project scope, there is no user authentication; consequently, any user can edit or delete any submitted review, and duplicate submissions from the same device are not blocked.
